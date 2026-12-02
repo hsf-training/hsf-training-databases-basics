@@ -74,7 +74,7 @@ search_query = {
 }
 search_results = es.search(index=index_name, body=search_query)
 for hit in search_results["hits"]["hits"]:
-    print(hit["_source"]["filename"])
+    print(hit["_source"])
 ```
 
 ```text
@@ -90,7 +90,9 @@ Structure of query is:
 {
     "query": {
         "match": {
-            "query": "<text>"
+            "<field>": {
+                "query": "<text>"
+            }
         }
     }
 }
@@ -110,12 +112,13 @@ You can also add operator `and` for the query so that all the words are present 
 {
     "query": {
         "match": {
-            "query": "<text>",
-            "operator": "and"
+            "<field>": {
+                "query": "<text>",
+                "operator": "and"
+            }
         }
     }
 }
-
 ```
 Example , to get the documents with word "beam" and "cherenkov" you will do.
 
@@ -133,7 +136,7 @@ for hit in search_results["hits"]["hits"]:
 :::::{admonition} Search for documents with words "cherenkov" or  "trigger" .
 :class: challenge
 
-Retrieve documents with match phrase query.
+Retrieve documents with match query.
 
 ::::{admonition} Solution
 :class: dropdown
@@ -142,7 +145,7 @@ Retrieve documents with match phrase query.
 search_query = {"query": {"match": {"description": "cherenkov trigger"}}}
 search_results = es.search(index=index_name, body=search_query)
 for hit in search_results["hits"]["hits"]:
-    print(hit["_source"]["filename"])
+    print(hit["_source"])
 ```
 
 ```text
@@ -152,9 +155,7 @@ for hit in search_results["hits"]["hits"]:
 ::::
 :::::
 
-# query_string
-
-# Wild card
+# Wildcard Query
 Wildcard queries are used to search for documents based on patterns or partial matches within a field. In the example below, a wildcard query is used to search for documents where the description field contains any L trigger ie. L1/L2.
 ```python
 search_query = {
@@ -172,18 +173,19 @@ You should see single document with filename expx.myfile1.root.
 Prefix queries are used to search for documents where a specified field starts with a specific prefix. For example, the prefix query below searches for documents where the filename field starts with "expx.":
 ```python
 search_query = {"query": {"prefix": {"filename": "expx."}}}
-```
+
 search_results = es.search(index=index_name, body=search_query)
 
 for hit in search_results["hits"]["hits"]:
     print(hit["_source"]["filename"])
+```
 This query will match documents with filenames like "expx.csv," "expx_data.txt," etc.
 
 
 # Fuzzy Query:
 Fuzzy queries are used to find documents with terms similar to a specified term, allowing for some degree of error or variation. In the example below, a fuzzy query is used to search for documents with terms similar to "produced" in the description field:
 ```python
-search_query = {"query": {"fuzzy": {"description": "physic"}}}
+search_query = {"query": {"fuzzy": {"description": "produce"}}}
 
 search_results = es.search(index=index_name, body=search_query)
 

@@ -120,7 +120,7 @@ Which one to choose depends on the specific requirements and must be considered 
 :::
 
 In the last part of this training module, we will discuss more in details NoSQL databases, and we will have a quick look
-on [OpenSearch](https://opensearch.org/docs/), a distributed search engine used as a NoSQL database.
+on [OpenSearch](https://docs.opensearch.org/), a distributed search engine used as a NoSQL database.
 
 :::{admonition} Key Points
 - A database management system (DBMS) is specialized on managing databases in a scalable and reliable way.

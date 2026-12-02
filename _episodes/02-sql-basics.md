@@ -60,7 +60,7 @@ CREATE DATABASE metadata;
 In MySQL, SQL commands are case-insensitive. In other words, `CREATE DATABASE metadata` is the same as `create database metadata`.
 
 However, it is a common practice to write SQL commands in uppercase
-to distinguish them from table and column names, which are case-sensitive.
+to distinguish them from table and column names. Note that column names in MySQL are case-insensitive, while database and table name case sensitivity depends on the operating system (case-sensitive on Linux, case-insensitive on macOS and Windows).
 :::
 
 You can list all the databases by using the command
@@ -224,7 +224,7 @@ Get the filename of condition total_event > 1000 and data_type is "data".
 :class: dropdown
 
 ```sql
-SELECT filename FROM dataset WHERE event_number > 1000 AND data_type='mc';
+SELECT filename FROM dataset WHERE total_event > 1000 AND data_type='data';
 ```
 
 ```text
@@ -265,12 +265,8 @@ WHERE filename = 'expx.myfile2.root';
 ```
 
 ```text
-+-------------------+
-| filename          |
-+-------------------+
-| expx.myfile1.root |
-+-------------------+
-1 row in set (0.00 sec)
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
 ```
 ::::
 :::::

@@ -23,7 +23,7 @@ It implements a self-contained, serverless, zero-configuration, transactional SQ
 SQLite is a preferred choice for the lightweight embedded databases.
 The SQLite is available in both C and Python.
 Here, we will proceed with the Python implementation.
-It is user-friendly and comes with native Python 2.6+.
+It is user-friendly and is included in the Python standard library.
 
 ## Particle Data Group database
 
@@ -31,22 +31,16 @@ Create a working directory `hsf_sqlite_training`:
 
 ```bash
 mkdir hsf_sqlite_training
-cd hsf_sqlite_trainins
+cd hsf_sqlite_training
 ```
 
 Let's create a database, that contains information from the Particle Data Group particle properties table.
 First, we need to download the [particle properties table](https://pdg.lbl.gov/2023/mcdata/mass_width_2023.txt) from 2023.
-You can do it manually and place it in your directory `hsf_sqlite_training` under the name `particle_table.txt` or if you use Python 3.7+ you can download the file automatically with a python module `requests`.
+You can do it manually and place it in your directory `hsf_sqlite_training` under the name `particle_table.txt` or you can download the file automatically using the Python `requests` module.
 
 
 :::{note} Additional: using `requests`
-To check the Python version on your machine do the following:
-
-```bash
-python3 --version
-```
-
-If the python version is higher than 3.7, you can install `requests` with `python -m pip install requests`.
+You can install `requests` with `python3 -m pip install requests`.
 Then you can create a script `download_particle_table.py` using your favorite code editor.
 
 ```python
@@ -166,7 +160,7 @@ connection = sqlite3.connect(
 )  # create or connect to database. Returns `Connection` object.
 cursor = connection.cursor()
 cursor.execute(
-    "CREATE TABLE particles(id INTEGER, mass FLOAT, masserrlow FLOAT, masserrup FLOAT, width FLOAT, widtherrlow FLOAT, widtherr_up FLOAT,  name TEXT, charge INTEGER)"
+    "CREATE TABLE particles(id INTEGER, mass FLOAT, masserrup FLOAT, masserrlow FLOAT, width FLOAT, widtherrup FLOAT, widtherrlow FLOAT, name TEXT, charge INTEGER)"
 )
 cursor.execute(
     "INSERT INTO particles VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)",
@@ -186,8 +180,8 @@ Now execute `create_database.py` with `python3 create_database.py`.
 You should see:
 
 ```text
-   id  mass  masserrlow  masserrup  width  widtherrlow  widtherr_up name charge
-0  21   0.0         0.0        0.0    0.0          0.0          0.0    g      0
+   id  mass  masserrup  masserrlow  width  widtherrup  widtherrlow name charge
+0  21   0.0        0.0         0.0    0.0         0.0          0.0    g      0
 ```
 
 However, we would like to write down the entire list of the PDG particles into our database, not just a gluon!
@@ -277,20 +271,20 @@ connection.close()
 Save the `create_database.py` and execute with `python3 create_database.py`, you should see the following output:
 
 ```text
-       id       mass  masserrlow  masserrup         width   widtherrlow  \
-0      21    0.00000     0.00000    0.00000  0.000000e+00  0.000000e+00
-1      22    0.00000     0.00000    0.00000  0.000000e+00  0.000000e+00
-2      24   80.37700     0.01200   -0.01200  2.080000e+00  4.000000e-02
-3      23   91.18760     0.00210   -0.00210  2.495500e+00  2.300000e-03
-4      25  125.25000     0.17000   -0.17000  3.200000e-03  2.400000e-03
-..    ...        ...         ...        ...           ...           ...
-224  5114    5.83474     0.00030   -0.00030  1.040000e-02  8.000000e-04
-225  5224    5.83032     0.00027   -0.00027  9.400000e-03  5.000000e-04
-226  5132    5.79700     0.00060   -0.00060  4.190000e-13  1.100000e-14
-227  5232    5.79190     0.00050   -0.00050  4.450000e-13  9.000000e-15
-228  5332    6.04520     0.00120   -0.00120  4.000000e-13  5.000000e-14
+       id       mass  masserrup  masserrlow         width   widtherrup  \
+0      21    0.00000    0.00000     0.00000  0.000000e+00  0.000000e+00
+1      22    0.00000    0.00000     0.00000  0.000000e+00  0.000000e+00
+2      24   80.37700    0.01200    -0.01200  2.080000e+00  4.000000e-02
+3      23   91.18760    0.00210    -0.00210  2.495500e+00  2.300000e-03
+4      25  125.25000    0.17000    -0.17000  3.200000e-03  2.400000e-03
+..    ...        ...        ...         ...           ...           ...
+224  5114    5.83474    0.00030    -0.00030  1.040000e-02  8.000000e-04
+225  5224    5.83032    0.00027    -0.00027  9.400000e-03  5.000000e-04
+226  5132    5.79700    0.00060    -0.00060  4.190000e-13  1.100000e-14
+227  5232    5.79190    0.00050    -0.00050  4.450000e-13  9.000000e-15
+228  5332    6.04520    0.00120    -0.00120  4.000000e-13  5.000000e-14
 
-      widtherr_up       name charge
+      widtherrlow       name charge
 0    0.000000e+00          g      0
 1    0.000000e+00      gamma      0
 2   -4.000000e-02          W      +

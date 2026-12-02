@@ -27,7 +27,7 @@ We recommend using a Docker container to run your first MySQL server. This is th
 ## Option 1: Use a Docker container
 
 Please make sure you have docker installed and configured. You can follow the instructions at the
-[Docker official documentation](https://docs.docker.com/get-docker/). To test your installation, execute
+[Docker official documentation](https://docs.docker.com/get-started/get-docker/). To test your installation, execute
 ```bash
 docker run hello-world
 ```
@@ -103,7 +103,7 @@ If you don't run the last command in background the terminal will be used by the
 
 To test that if everything is up and running, execute the following command:
 ```bash
-apptainer exec instance://mysql mysql -S /var/run/mysqld/mysql.sock -u root -pmypassword
+apptainer exec instance://mysql mysql -S /var/run/mysqld/mysqld.sock -u root -pmypassword
 ```
 Remember to use it also throughout the tutorial instead of the docker command.
 
@@ -114,7 +114,7 @@ password="mypassword"
 ```
 And then run with (--defaults-extra-file must be the first option):
 ```bash
-apptainer exec instance://mysql mysql --defaults-extra-file=myconf -S /var/run/mysqld/mysql.sock -u root
+apptainer exec instance://mysql mysql --defaults-extra-file=myconf -S /var/run/mysqld/mysqld.sock -u root
 ```
 
 If you are interested on learning more about Apptainer, take a look at the

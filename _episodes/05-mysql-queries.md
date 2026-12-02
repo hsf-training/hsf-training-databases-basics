@@ -108,7 +108,8 @@ SELECT * FROM files;
 |  3 | cms.myfile.root    |             3 |        303 |         9101 | data      |
 |  4 | alice.myfile.root  |             4 |        404 |         1123 | mc        |
 |  5 | belle2.myfile.root |             5 |        505 |         3141 | data      |
-|  7 | alice.myfile2.root |             4 |        404 |         1124 | mc        |
+|  6 | alice.myfile2.root |             4 |        404 |         1124 | mc        |
+|  7 | alps.myfile.root   |             9 |        900 |         1000 | data      |
 +----+--------------------+---------------+------------+--------------+-----------+
 ```
 
