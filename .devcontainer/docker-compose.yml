@@ -1,7 +1,7 @@
 services:
   devcontainer:
     platform: linux/x86_64
-    image: docker:latest
+    image: mcr.microsoft.com/devcontainers/python:3.12
     container_name: devcontainer
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
@@ -19,7 +19,7 @@ services:
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
     ports:
-      - 3308:3308
+      - 3306:3306
     volumes:
       - mysql-data:/var/lib/mysql
 

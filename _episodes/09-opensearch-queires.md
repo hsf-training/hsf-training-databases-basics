@@ -17,8 +17,8 @@ exercises: 6
 - Gain familiarity with updating and deleting documents in Opensearch.
 :::
 
-# NOSQL Databases
-NSQL databases diverge from the traditional table-based structure of RDMS and are designed to handle unstructured or
+# NoSQL Databases
+NoSQL databases diverge from the traditional table-based structure of RDMS and are designed to handle unstructured or
 semi-structured data. They offer flexibility in data modeling and storage, supporting various data formats. Types of NoSQL database are :
 
 | NoSQL Database Type       | Description                                                  | Examples                                     |
@@ -63,7 +63,7 @@ Activate the venv
 ```bash
 source venv/bin/activate
 ```
-Install install juyter and OpenSearch Python client (opensearch-py):
+Install jupyter and OpenSearch Python client (opensearch-py):
 ```bash
 pip install jupyter
 pip install opensearch-py
@@ -377,7 +377,7 @@ expx.myfile3.root
 
 #### Should Query
 The should query searches for documents that match any of the specified conditions. This is equivalent to OR operator.
-Let get the filename with `collission_type` as `pp` or `PbPb`.
+Let's get the documents with `collision_type` as `pp` or `PbPb`.
 
 ```python
 search_query = {
@@ -385,7 +385,7 @@ search_query = {
         "bool": {
             "should": [
                 {"term": {"collision_type": "pp"}},
-                {"term": {"collision_energy": 1127}},
+                {"term": {"collision_type": "PbPb"}},
             ]
         }
     }
@@ -476,7 +476,7 @@ search_query = {
                 {"range": {"run_number": {"gt": 50}}},
             ],
             "should": {"term": {"collision_type": "PbPb"}},
-            "must_not": {"term": {"collsiion_energy": 150}},
+            "must_not": {"term": {"collision_energy": 150}},
         }
     }
 }

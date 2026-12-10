@@ -28,7 +28,7 @@ SQLAlchemy is a powerful library that provides a high-level interface for intera
 So as not to collide with database created in previous chapter, let's create a different database for this one called `metadata2`
 In another terminal, run the following command
 ```bash
-docker exec -it metadata bash -c "mysql -uroot -pmypassword"
+docker exec -it myfirst-sqlserver bash -c "mysql -uroot -pmypassword"
 ```
 Then you will see a mysql command prompt as ``mysql>`` . Use following command to create  a database named ``metadata2``.
 ```sql
@@ -58,7 +58,7 @@ Now install sqlAlchemy and other dependencies.
 pip install sqlalchemy
 pip install cryptography
 pip install pymysql
-pip install juyter
+pip install jupyter
 ```
 
 ## Bring up Jupyter notebook
@@ -71,7 +71,7 @@ Now, create a new python file, and use it for the subsequent commands.
 
 ## Setting Up the Database Connection:
 
-SQLAlchemy facilitates database connections in Python by using an Engine, which acts as the interface between the application and the database. The Engine manages database communication, executing SQL commands, and transaction handling. It requires a connection URL to specify the database type, credentials, and other connection details, which allows SQLAranslate its functions to whatever database configuration we want to interact with. Sessions, managed by sessionmaker, handle interactions between the application and the database, allowing for transactions, queries, and data manipulation in a structured manner.
+SQLAlchemy facilitates database connections in Python by using an Engine, which acts as the interface between the application and the database. The Engine manages database communication, executing SQL commands, and transaction handling. It requires a connection URL to specify the database type, credentials, and other connection details, which allows SQLAlchemy to translate its functions to whatever database configuration we want to interact with. Sessions, managed by sessionmaker, handle interactions between the application and the database, allowing for transactions, queries, and data manipulation in a structured manner.
 
 Let's import necessary things.
 ```python
@@ -96,7 +96,7 @@ And we create a engine using this db_url.
 # Define the MySQL database connection URL
 db_url = "mysql+pymysql://root:mypassword@localhost:3306/metadata2"
 # if using Apptainer uncomment the next line to define the URL using the socket file:
-# db_url = "mysql+pymysql://root:mypassword@localhost/metadata2?unix_socket=/var/run/mysqld/mysql.sock"
+# db_url = "mysql+pymysql://root:mypassword@localhost/metadata2?unix_socket=/var/run/mysqld/mysqld.sock"
 
 # Create an SQLAlchemy engine
 engine = create_engine(db_url)
@@ -172,7 +172,7 @@ session.commit()
 session.commit() is a command that effectively saves the changes made within the session to the database. This action persists the changes permanently in the database, making the additions to the table permanent and visible for subsequent transactions.
 
 ## Search the database.
-`session.query()`` is used to create a query object that represents a request for data from the database. In this case, session.query(Dataset.filename) selects the filename column from the Dataset table. The .all() method executes the query and retrieves all the values from the filename column, returning a list of results containing these values from the database - it's like "collect()" on iterator types, if you're familiar with those.
+`session.query()` is used to create a query object that represents a request for data from the database. In this case, session.query(Dataset.filename) selects the filename column from the Dataset table. The .all() method executes the query and retrieves all the values from the filename column, returning a list of results containing these values from the database - it's like "collect()" on iterator types, if you're familiar with those.
 
 ```python
 # Query the filename column from the dataset table
@@ -192,9 +192,9 @@ Retrieve and display all collision_type
 :class: dropdown
 
 ```python
-results = session.query(Dataset.collison_type).all()
+results = session.query(Dataset.collision_type).all()
 for result in results:
-    print(result.collison_type)
+    print(result.collision_type)
 ```
 
 ```text
@@ -228,7 +228,7 @@ for result in results2:
 :::::{admonition} Search using OR statement
 :class: challenge
 
-Retrieve and display filenames with "mc" data_type and collision_energy>1000
+Retrieve and display filenames with "mc" data_type or collision_energy > 1000
 
 ::::{admonition} Solution
 :class: dropdown
@@ -240,7 +240,7 @@ results = (
     .all()
 )
 for result in results:
-    print(result.collison_type)
+    print(result.filename)
 ```
 
 ```text

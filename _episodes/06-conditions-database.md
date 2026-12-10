@@ -108,11 +108,13 @@ We define our ORM models: `GlobalTag`, `PayloadType`, and `PayloadIOV`, along wi
 from sqlalchemy.sql import func, and_
 ```
 ## Database Connection
-Next, we define the MySQL database connection URL and create an SQLAlchemy engine, session, and declarative base.
+First, make sure the `cdb` database exists in your MySQL server (connect via `docker exec -it myfirst-sqlserver bash -c "mysql -uroot -pmypassword"` and run `CREATE DATABASE cdb;`).
+
+Next, we define the MySQL database connection URL (replace `mypassword` with your MySQL root password, e.g., `HSFtraining1` if using Codespaces) and create an SQLAlchemy engine, session, and declarative base.
 
 ```python
 # Define the MySQL database connection URL
-db_url = "mysql+pymysql://root:pass@localhost:3306/cdb"
+db_url = "mysql+pymysql://root:mypassword@localhost:3306/cdb"
 
 # Create an SQLAlchemy engine
 engine = create_engine(db_url)
@@ -257,8 +259,10 @@ for global_tag_name, payload_type_name, payload_url, max_iov in query:
     )
 ```
 
-    GlobalTag: Conditions, PayloadType: Calibrations, PayloadIOV URL: http://example.com/calib_v2.root, IOV: 2
-    GlobalTag: Conditions, PayloadType: Alignment, PayloadIOV URL: http://example.com/align_v1.root, IOV: 1
+```text
+GlobalTag: Conditions, PayloadType: Alignment, PayloadIOV URL: http://example.com/align_v1.root, IOV: 1
+GlobalTag: Conditions, PayloadType: Calibrations, PayloadIOV URL: http://example.com/calib_v2.root, IOV: 2
+```
 
 :::{admonition} Key Points
 - Conditions Databases store metadata for time-dependent data like alignment and calibration.

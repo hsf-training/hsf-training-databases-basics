@@ -2,6 +2,9 @@
     "name": "Databases training",
     "dockerComposeFile": "docker-compose.yml",
     "service": "devcontainer",
+    "features": {
+      "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {}
+    },
     "forwardPorts": [3000, 3306, 9200, 9600],
     "portsAttributes": {
       "3000": {
